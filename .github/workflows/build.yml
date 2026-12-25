@@ -1,0 +1,31 @@
+name: build
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - run: dotnet test tests -c Release
+      - run: dotnet publish src -c Release -r win-x64 -o out
+      - name: Starts and knows its version
+        run: out/eeh.exe --version
+      - name: Release
+        if: startsWith(github.ref, 'refs/tags/v')
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          cp LICENSE THIRD-PARTY-NOTICES.md out/
+          cd out && sha256sum eeh.exe > eeh.exe.sha256
+          gh release create "$GITHUB_REF_NAME" eeh.exe eeh.exe.sha256 LICENSE THIRD-PARTY-NOTICES.md --repo "$GITHUB_REPOSITORY" --title "$GITHUB_REF_NAME" --generate-notes
