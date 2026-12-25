@@ -1,6 +1,8 @@
 # eyes-ears-hands
 
-Lets an AI agent see, read, click and hear on a Windows computer, from one command line program: `eeh.exe`.
+**Give your AI agent eyes, ears and hands on Windows.**
+
+One command line program, `eeh.exe`, lets it read the screen, click and type, and hear what the computer is playing.
 
 Any agent that can run a command can use it: Claude Code, Codex, Gemini, or a local model. No server, no Python, nothing left running in the background.
 
